@@ -1,0 +1,68 @@
+/* ==== Viền chữ nhật RGB quanh tab ==== */
+.tab {
+    border: none;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ==== Tab đang active ==== */
+.tab.active::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 1px solid transparent;
+    background: linear-gradient(90deg,
+        red, orange, yellow, green, cyan, blue, violet, red);
+    background-size: 400% 400%;
+    animation: rainbowFlow 3s linear infinite;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    padding: 6px;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* ==== Gạch chân cầu vồng ==== */
+.tab.active::before {
+    content: "";
+    position: absolute;
+    height: 7px;
+    left: -6px;
+    right: -6px;
+    bottom: -6px;
+    background: linear-gradient(90deg,
+        red, orange, yellow, green, cyan, blue, violet, red);
+    background-size: 400% 400%;
+    animation: rainbowFlow 3s linear infinite;
+    box-shadow: 0 0 16px rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
+    z-index: 11;
+}
+
+/* ==== Animation chung ==== */
+@keyframes rainbowFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 400% 50%; }
+}
+
+/* ==== Con trỏ neon ==== */
+.monaco-editor .cursor {
+  width: 3px !important;
+  border-radius: 2px;
+  background: #00eaff;
+  box-shadow: 0 0 6px #00eaff88, 0 0 12px #00eaff44;
+  animation: neon-breath 1s ease-in-out infinite;
+}
+
+@keyframes neon-breath {
+  0%, 100% {
+    opacity: 0.4;
+    box-shadow: 0 0 4px #00eaff33, 0 0 8px #00eaff22;
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 10px #00eaff, 0 0 20px #00eaffaa;
+  }
+}
